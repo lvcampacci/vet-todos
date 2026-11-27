@@ -1,0 +1,1510 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b4c6e">
+<title>Vet Para Todos | Cuidado, carinho e saúde animal</title>
+<meta name="description" content="Na Vet Para Todos, cada pet recebe cuidado, atenção e carinho. Conheça nossos serviços veterinários e agende uma consulta.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #2b4c6e;
+    --blue-dark: #203b57;
+    --pink: #d27881;
+    --pink-light: #f9e9e9;
+    --cream: #fffaf6;
+    --white: #ffffff;
+    --text: #34475a;
+    --muted: #778594;
+    --green: #75a78b;
+    --radius: 24px;
+    --shadow: 0 15px 45px rgba(43,76,110,.10);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+    font-family:'DM Sans', sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    overflow-x:hidden;
+}
+
+a { text-decoration:none; color:inherit; }
+
+button { font:inherit; }
+
+.container {
+    width:min(1160px, 90%);
+    margin:auto;
+}
+
+section { position:relative; }
+
+.eyebrow {
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    color:var(--pink);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+.eyebrow::before {
+    content:"";
+    width:24px;
+    height:2px;
+    background:var(--pink);
+}
+
+.section-title {
+    font-family:'Nunito',sans-serif;
+    color:var(--blue);
+    font-size:clamp(32px,4vw,48px);
+    line-height:1.12;
+    font-weight:900;
+    letter-spacing:-1.5px;
+}
+
+.section-description {
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+    max-width:520px;
+    margin-top:17px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    padding:15px 23px;
+    border-radius:50px;
+    font-size:14px;
+    font-weight:800;
+    transition:.3s ease;
+    cursor:pointer;
+    border:0;
+}
+
+.btn-primary {
+    background:var(--pink);
+    color:white;
+    box-shadow:0 10px 25px rgba(210,120,129,.24);
+}
+
+.btn-primary:hover {
+    background:#c56874;
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(210,120,129,.3);
+}
+
+.btn-outline {
+    color:var(--blue);
+    border:1px solid rgba(43,76,110,.2);
+    background:white;
+}
+
+.btn-outline:hover {
+    background:var(--blue);
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* HEADER */
+
+header {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    padding:17px 0;
+    background:rgba(255,250,246,.92);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(43,76,110,.06);
+    transition:.3s;
+}
+
+header.scrolled {
+    padding:11px 0;
+    box-shadow:0 5px 25px rgba(43,76,110,.08);
+}
+
+.nav {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--blue);
+}
+
+.logo-icon {
+    width:47px;
+    height:47px;
+    border-radius:16px;
+    background:var(--blue);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:24px;
+    transform:rotate(-5deg);
+}
+
+.logo-text {
+    font-family:'Nunito',sans-serif;
+    font-size:20px;
+    font-weight:900;
+    line-height:1;
+}
+
+.logo-text span {
+    color:var(--pink);
+}
+
+.logo-text small {
+    display:block;
+    font-family:'DM Sans',sans-serif;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:2.3px;
+    margin-top:5px;
+    color:var(--muted);
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.nav-links a {
+    font-size:13px;
+    font-weight:700;
+    color:var(--blue);
+    transition:.2s;
+}
+
+.nav-links a:hover { color:var(--pink); }
+
+.nav-links .nav-cta {
+    padding:12px 20px;
+    background:var(--blue);
+    color:white;
+    border-radius:50px;
+}
+
+.nav-links .nav-cta:hover {
+    background:var(--pink);
+    color:white;
+}
+
+.menu-toggle {
+    display:none;
+    border:0;
+    background:var(--pink-light);
+    color:var(--blue);
+    width:43px;
+    height:43px;
+    border-radius:14px;
+    font-size:23px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding:145px 0 85px;
+    min-height:710px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 80% 30%,rgba(210,120,129,.10),transparent 30%),
+      radial-gradient(circle at 10% 85%,rgba(43,76,110,.06),transparent 25%),
+      var(--cream);
+}
+
+.hero-grid {
+    display:grid;
+    grid-template-columns:1fr 1.02fr;
+    align-items:center;
+    gap:45px;
+}
+
+.hero-content { position:relative; z-index:2; }
+
+.hero-tag {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:white;
+    padding:9px 15px;
+    border-radius:50px;
+    box-shadow:var(--shadow);
+    color:var(--blue);
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:23px;
+}
+
+.hero-tag span { color:var(--pink); font-size:17px; }
+
+.hero h1 {
+    font-family:'Nunito',sans-serif;
+    color:var(--blue);
+    font-size:clamp(45px,5.4vw,70px);
+    font-weight:900;
+    line-height:1.02;
+    letter-spacing:-3px;
+    max-width:590px;
+}
+
+.hero h1 .highlight {
+    color:var(--pink);
+    position:relative;
+    display:inline-block;
+}
+
+.hero h1 .highlight::after {
+    content:"";
+    position:absolute;
+    height:9px;
+    left:2px;
+    right:0;
+    bottom:1px;
+    background:rgba(210,120,129,.18);
+    border-radius:20px;
+    z-index:-1;
+}
+
+.hero-content > p {
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.85;
+    max-width:440px;
+    margin:23px 0 29px;
+}
+
+.hero-actions {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.hero-note {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:35px;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:600;
+}
+
+.note-icon {
+    display:grid;
+    place-items:center;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#e8f1eb;
+    color:var(--green);
+    font-size:17px;
+}
+
+.hero-visual {
+    position:relative;
+    min-height:490px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-photo-wrap {
+    width:min(440px,100%);
+    height:460px;
+    position:relative;
+    border-radius:48% 48% 35% 35%;
+    overflow:hidden;
+    background:#f1dada;
+    box-shadow:0 25px 60px rgba(43,76,110,.16);
+    animation:photoFloat 6s ease-in-out infinite;
+}
+
+.hero-photo-wrap img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+}
+
+.hero-photo-wrap::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,rgba(32,59,87,.14),transparent 40%);
+}
+
+.float-card {
+    position:absolute;
+    z-index:3;
+    background:white;
+    border-radius:20px;
+    padding:15px 18px;
+    box-shadow:0 12px 35px rgba(43,76,110,.13);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    animation:float 4s ease-in-out infinite;
+}
+
+.float-card .emoji {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:var(--pink-light);
+    font-size:23px;
+}
+
+.float-card strong {
+    display:block;
+    font-size:13px;
+    color:var(--blue);
+}
+
+.float-card small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.float-one { top:65px; left:-25px; }
+.float-two { bottom:48px; right:-20px; animation-delay:-2s; }
+
+.decor {
+    position:absolute;
+    z-index:1;
+    pointer-events:none;
+}
+
+.decor-paw {
+    font-size:48px;
+    color:var(--pink);
+    opacity:.25;
+    animation:rotatePaw 8s ease-in-out infinite;
+}
+
+.paw-one { top:22px; right:28px; }
+.paw-two { bottom:38px; left:5px; font-size:35px; animation-delay:-3s; }
+
+.decor-circle {
+    width:80px;
+    height:80px;
+    border:2px dashed var(--pink);
+    border-radius:50%;
+    right:0;
+    bottom:35px;
+    opacity:.5;
+    animation:spin 20s linear infinite;
+}
+
+/* STRIP */
+
+.trust-strip {
+    background:var(--blue);
+    color:white;
+    padding:22px 0;
+}
+
+.trust-inner {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.trust-item {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.trust-item span {
+    color:#f2b3b8;
+    font-size:21px;
+}
+
+/* ABOUT */
+
+.about {
+    padding:110px 0;
+    background:white;
+    overflow:hidden;
+}
+
+.about-grid {
+    display:grid;
+    grid-template-columns:.95fr 1fr;
+    align-items:center;
+    gap:85px;
+}
+
+.about-visual {
+    position:relative;
+    min-height:440px;
+}
+
+.about-main-img {
+    width:85%;
+    height:410px;
+    border-radius:30px;
+    object-fit:cover;
+    box-shadow:var(--shadow);
+}
+
+.about-mini-img {
+    position:absolute;
+    width:190px;
+    height:190px;
+    object-fit:cover;
+    border:9px solid white;
+    border-radius:28px;
+    bottom:-12px;
+    right:0;
+    box-shadow:var(--shadow);
+}
+
+.about-sticker {
+    position:absolute;
+    top:22px;
+    right:5px;
+    background:var(--pink);
+    color:white;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:11px;
+    font-weight:800;
+    transform:rotate(10deg);
+    box-shadow:0 10px 25px rgba(210,120,129,.25);
+}
+
+.about-sticker span { font-size:25px; margin-bottom:3px; }
+
+.about-content p {
+    font-size:14px;
+    line-height:1.9;
+    color:var(--muted);
+    margin:20px 0 25px;
+}
+
+.about-points {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.about-point {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    font-weight:800;
+    color:var(--blue);
+}
+
+.about-point span {
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    background:var(--pink-light);
+    color:var(--pink);
+    border-radius:10px;
+}
+
+/* SERVICES */
+
+.services {
+    padding:105px 0;
+    background:#f7f5f2;
+}
+
+.section-heading {
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 50px;
+}
+
+.section-heading .section-description { margin-left:auto; margin-right:auto; }
+
+.services-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service-card {
+    position:relative;
+    padding:30px 27px;
+    background:white;
+    border-radius:24px;
+    border:1px solid rgba(43,76,110,.05);
+    transition:.35s ease;
+    overflow:hidden;
+}
+
+.service-card::before {
+    content:"";
+    position:absolute;
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    background:var(--pink-light);
+    top:-70px;
+    right:-60px;
+    transition:.4s;
+}
+
+.service-card:hover {
+    transform:translateY(-9px);
+    box-shadow:var(--shadow);
+}
+
+.service-card:hover::before { transform:scale(1.5); }
+
+.service-icon {
+    position:relative;
+    z-index:1;
+    width:58px;
+    height:58px;
+    display:grid;
+    place-items:center;
+    background:#edf1f5;
+    border-radius:18px;
+    font-size:28px;
+    margin-bottom:24px;
+    transition:.3s;
+}
+
+.service-card:hover .service-icon {
+    background:var(--pink-light);
+    transform:rotate(-8deg) scale(1.08);
+}
+
+.service-card h3 {
+    position:relative;
+    color:var(--blue);
+    font-family:'Nunito',sans-serif;
+    font-size:19px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.service-card p {
+    position:relative;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.service-link {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--pink);
+    font-size:12px;
+    font-weight:800;
+    margin-top:20px;
+    transition:.2s;
+}
+
+.service-link:hover { gap:13px; }
+
+/* BANNER */
+
+.love-banner {
+    padding:85px 0;
+    background:var(--blue);
+    color:white;
+    overflow:hidden;
+}
+
+.love-content {
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:35px;
+}
+
+.love-content h2 {
+    font-family:'Nunito',sans-serif;
+    font-size:clamp(30px,4vw,45px);
+    font-weight:900;
+    line-height:1.15;
+    max-width:650px;
+}
+
+.love-content h2 span { color:#f0a8b0; }
+
+.love-content p {
+    color:rgba(255,255,255,.72);
+    font-size:14px;
+    margin-top:15px;
+    line-height:1.8;
+    max-width:550px;
+}
+
+.love-banner .btn {
+    background:white;
+    color:var(--blue);
+    flex-shrink:0;
+}
+
+.love-banner .btn:hover {
+    background:var(--pink);
+    color:white;
+}
+
+.love-paw {
+    position:absolute;
+    right:20%;
+    top:-45px;
+    font-size:100px;
+    opacity:.08;
+    transform:rotate(-20deg);
+}
+
+/* DIFFERENTIALS */
+
+.differentials {
+    padding:105px 0;
+    background:white;
+}
+
+.differential-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:48px;
+}
+
+.differential {
+    text-align:center;
+    padding:20px 12px;
+}
+
+.differential-icon {
+    width:75px;
+    height:75px;
+    margin:0 auto 18px;
+    display:grid;
+    place-items:center;
+    border-radius:25px;
+    background:var(--pink-light);
+    font-size:32px;
+    transition:.3s;
+}
+
+.differential:hover .differential-icon {
+    transform:translateY(-8px) rotate(5deg);
+    background:#e8eef4;
+}
+
+.differential h3 {
+    font-family:'Nunito',sans-serif;
+    color:var(--blue);
+    font-size:17px;
+    font-weight:900;
+    margin-bottom:9px;
+}
+
+.differential p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* CTA */
+
+.appointment {
+    padding:95px 0;
+    background:var(--pink-light);
+    overflow:hidden;
+}
+
+.appointment-box {
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:40px;
+    background:white;
+    padding:55px;
+    border-radius:32px;
+    box-shadow:var(--shadow);
+    position:relative;
+}
+
+.appointment-box h2 {
+    font-family:'Nunito',sans-serif;
+    font-size:clamp(32px,4vw,46px);
+    line-height:1.1;
+    color:var(--blue);
+    font-weight:900;
+}
+
+.appointment-box p {
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+    margin:18px 0 25px;
+    max-width:440px;
+}
+
+.appointment-visual {
+    display:flex;
+    justify-content:center;
+    position:relative;
+}
+
+.appointment-visual img {
+    width:100%;
+    max-width:350px;
+    height:280px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+.appointment-heart {
+    position:absolute;
+    right:0;
+    top:-25px;
+    font-size:52px;
+    animation:heartbeat 1.8s infinite;
+}
+
+/* FOOTER */
+
+footer {
+    background:var(--blue-dark);
+    color:white;
+    padding:65px 0 25px;
+}
+
+.footer-grid {
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:35px;
+    padding-bottom:45px;
+}
+
+.footer-brand .logo { color:white; }
+
+.footer-brand .logo-text small { color:rgba(255,255,255,.55); }
+
+.footer-brand p {
+    max-width:280px;
+    color:rgba(255,255,255,.62);
+    font-size:12px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+.footer-col h4 {
+    font-family:'Nunito',sans-serif;
+    font-size:15px;
+    margin-bottom:19px;
+}
+
+.footer-col a, .footer-col p {
+    display:block;
+    color:rgba(255,255,255,.62);
+    font-size:12px;
+    line-height:2.5;
+    transition:.2s;
+}
+
+.footer-col a:hover { color:#f0a8b0; }
+
+.footer-bottom {
+    padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.12);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+    color:rgba(255,255,255,.5);
+    font-size:11px;
+}
+
+/* WHATSAPP */
+
+.whatsapp-float {
+    position:fixed;
+    z-index:900;
+    right:25px;
+    bottom:25px;
+    width:59px;
+    height:59px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#25d366;
+    color:white;
+    font-size:27px;
+    box-shadow:0 8px 25px rgba(37,211,102,.3);
+    transition:.3s;
+    animation:whatsPulse 2.5s infinite;
+}
+
+.whatsapp-float:hover {
+    transform:scale(1.1);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.delay-1 { transition-delay:.12s; }
+.delay-2 { transition-delay:.24s; }
+.delay-3 { transition-delay:.36s; }
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-13px); }
+}
+
+@keyframes photoFloat {
+    0%,100% { transform:translateY(0) rotate(0deg); }
+    50% { transform:translateY(-9px) rotate(1deg); }
+}
+
+@keyframes rotatePaw {
+    0%,100% { transform:rotate(-15deg) scale(1); }
+    50% { transform:rotate(15deg) scale(1.12); }
+}
+
+@keyframes spin {
+    to { transform:rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0%,100% { transform:scale(1); }
+    15% { transform:scale(1.15); }
+    30% { transform:scale(1); }
+    45% { transform:scale(1.1); }
+}
+
+@keyframes whatsPulse {
+    0% { box-shadow:0 0 0 0 rgba(37,211,102,.4); }
+    70% { box-shadow:0 0 0 14px rgba(37,211,102,0); }
+    100% { box-shadow:0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero-grid { grid-template-columns:1fr 1fr; gap:20px; }
+    .hero h1 { font-size:53px; }
+    .hero-photo-wrap { height:390px; }
+    .about-grid { gap:40px; }
+    .services-grid { grid-template-columns:repeat(2,1fr); }
+    .differential-grid { grid-template-columns:repeat(2,1fr); }
+    .footer-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:680px) {
+    .container { width:89%; }
+
+    header { padding:12px 0; }
+
+    .logo-icon { width:42px; height:42px; }
+    .logo-text { font-size:18px; }
+
+    .menu-toggle { display:block; }
+
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:70px;
+        left:5%;
+        width:90%;
+        padding:25px;
+        border-radius:22px;
+        background:white;
+        box-shadow:var(--shadow);
+        flex-direction:column;
+        align-items:stretch;
+        gap:20px;
+    }
+
+    .nav-links.active { display:flex; }
+    .nav-links a { padding:5px 0; }
+    .nav-links .nav-cta { text-align:center; padding:14px; }
+
+    .hero {
+        padding:120px 0 65px;
+        min-height:auto;
+    }
+
+    .hero-grid {
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .hero h1 {
+        font-size:clamp(46px,12vw,62px);
+        letter-spacing:-2.5px;
+    }
+
+    .hero-content > p { font-size:14px; }
+
+    .hero-visual { min-height:400px; }
+
+    .hero-photo-wrap {
+        width:85%;
+        height:390px;
+    }
+
+    .float-one { left:-3px; top:35px; }
+    .float-two { right:-3px; bottom:20px; }
+
+    .float-card { padding:10px 12px; }
+    .float-card .emoji { width:35px; height:35px; font-size:19px; }
+
+    .trust-inner { justify-content:flex-start; gap:18px 25px; }
+    .trust-item { font-size:11px; }
+
+    .about, .services, .differentials { padding:75px 0; }
+
+    .about-grid { grid-template-columns:1fr; gap:50px; }
+    .about-visual { min-height:350px; }
+    .about-main-img { height:340px; }
+    .about-mini-img { width:140px; height:140px; }
+    .about-sticker { width:85px; height:85px; font-size:9px; }
+
+    .about-points { gap:13px; }
+    .about-point { font-size:11px; }
+
+    .section-heading { margin-bottom:35px; }
+    .services-grid { grid-template-columns:1fr; gap:14px; }
+    .service-card { padding:25px; }
+
+    .love-banner { padding:65px 0; }
+    .love-content { flex-direction:column; align-items:flex-start; }
+    .love-content .btn { margin-top:5px; }
+
+    .differential-grid { gap:15px 10px; }
+    .differential { padding:15px 7px; }
+
+    .appointment { padding:65px 0; }
+    .appointment-box {
+        grid-template-columns:1fr;
+        padding:30px 23px;
+        gap:30px;
+    }
+    .appointment-visual img { height:230px; }
+
+    .footer-grid { grid-template-columns:1fr 1fr; gap:30px 18px; }
+    .footer-brand { grid-column:1/-1; }
+    .footer-bottom { flex-direction:column; }
+
+    .whatsapp-float { width:54px; height:54px; right:17px; bottom:17px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
+    .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">
+    <div class="container nav">
+        <a href="#inicio" class="logo">
+            <div class="logo-icon">🐾</div>
+            <div class="logo-text">VET <span>PARA TODOS</span>
+                <small>CLÍNICA VETERINÁRIA</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">A clínica</a>
+            <a href="#servicos">Especialidades</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#contato" class="nav-cta">Agendar consulta ↗</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+            <div class="hero-tag"><span>♥</span> Amor que cuida de verdade</div>
+
+            <h1>
+                Seu pet merece
+                <span class="highlight">todo carinho</span>
+                do mundo.
+            </h1>
+
+            <p>
+                Cuidado veterinário com atenção, carinho e responsabilidade.
+                Porque aqui, cada patinha tem seu lugar especial.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary whatsapp-link">Agende uma consulta <span>↗</span></a>
+                <a href="#sobre" class="btn btn-outline">Conheça a clínica</a>
+            </div>
+
+            <div class="hero-note">
+                <div class="note-icon">♥</div>
+                <span>Saúde, acolhimento e cuidado em cada atendimento.</span>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal delay-2">
+            <span class="decor decor-paw paw-one">🐾</span>
+            <span class="decor decor-paw paw-two">🐾</span>
+            <div class="decor decor-circle"></div>
+
+            <div class="hero-photo-wrap">
+                <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=1000&q=85" alt="Cachorro recebendo carinho">
+            </div>
+
+            <div class="float-card float-one">
+                <div class="emoji">🐶</div>
+                <div>
+                    <strong>Amor de verdade</strong>
+                    <small>Em cada atendimento</small>
+                </div>
+            </div>
+
+            <div class="float-card float-two">
+                <div class="emoji">🐱</div>
+                <div>
+                    <strong>Todo pet importa!</strong>
+                    <small>Bem-vindo à família</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAIXA -->
+<div class="trust-strip">
+    <div class="container trust-inner">
+        <div class="trust-item"><span>♥</span> Atendimento acolhedor</div>
+        <div class="trust-item"><span>🐾</span> Cuidado individualizado</div>
+        <div class="trust-item"><span>✦</span> Saúde e bem-estar</div>
+        <div class="trust-item"><span>♡</span> Amor por todos os pets</div>
+    </div>
+</div>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+    <div class="container about-grid">
+
+        <div class="about-visual reveal">
+            <img class="about-main-img" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=85" alt="Cachorro em ambiente acolhedor">
+            <img class="about-mini-img" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=85" alt="Gato de estimação">
+            <div class="about-sticker">
+                <span>🐾</span>
+                PETS FELIZES<br>POR AQUI!
+            </div>
+        </div>
+
+        <div class="about-content reveal delay-1">
+            <div class="eyebrow">Prazer, somos a Vet Para Todos</div>
+            <h2 class="section-title">Mais que uma clínica, um lugar de cuidado e carinho.</h2>
+
+            <p>
+                Sabemos que seu pet é parte da família. Por isso, cada atendimento
+                merece atenção, respeito e muito carinho. Nosso propósito é oferecer
+                cuidados veterinários com um olhar atento às necessidades de cada animal.
+            </p>
+
+            <div class="about-points">
+                <div class="about-point"><span>♥</span> Respeito aos animais</div>
+                <div class="about-point"><span>✦</span> Atenção em cada detalhe</div>
+                <div class="about-point"><span>🐾</span> Cuidado individualizado</div>
+                <div class="about-point"><span>♡</span> Acolhimento aos tutores</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Como podemos ajudar?</div>
+            <h2 class="section-title">Tudo para cuidar bem<br>do seu melhor amigo.</h2>
+            <p class="section-description">
+                Da consulta de rotina aos cuidados especializados,
+                cada etapa da saúde do seu pet merece atenção.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+                <div class="service-icon">🩺</div>
+                <h3>Consultas veterinárias</h3>
+                <p>Acompanhamento da saúde, avaliação clínica e orientação para os cuidados com seu pet.</p>
+                <a href="#" class="service-link whatsapp-link">Quero saber mais <span>→</span></a>
+            </article>
+
+            <article class="service-card reveal delay-1">
+                <div class="service-icon">💉</div>
+                <h3>Vacinação</h3>
+                <p>Cuidados preventivos e orientação sobre o calendário de vacinação do seu animal.</p>
+                <a href="#" class="service-link whatsapp-link">Quero saber mais <span>→</span></a>
+            </article>
+
+            <article class="service-card reveal delay-2">
+                <div class="service-icon">🔬</div>
+                <h3>Exames</h3>
+                <p>Recursos para auxiliar na investigação e no acompanhamento da saúde animal.</p>
+                <a href="#" class="service-link whatsapp-link">Quero saber mais <span>→</span></a>
+            </article>
+
+            <article class="service-card reveal">
+                <div class="service-icon">✂️</div>
+                <h3>Banho e tosa</h3>
+                <p>Higiene, cuidado e bem-estar para deixar seu companheiro ainda mais confortável.</p>
+                <a href="#" class="service-link whatsapp-link">Quero saber mais <span>→</span></a>
+            </article>
+
+            <article class="service-card reveal delay-1">
+                <div class="service-icon">🦷</div>
+                <h3>Saúde preventiva</h3>
+                <p>Acompanhamento e orientações para cuidar da saúde do seu pet em todas as fases.</p>
+                <a href="#" class="service-link whatsapp-link">Quero saber mais <span>→</span></a>
+            </article>
+
+            <article class="service-card reveal delay-2">
+                <div class="service-icon">🐾</div>
+                <h3>Outros cuidados</h3>
+                <p>Conte com atendimento atencioso para entender as necessidades do seu melhor amigo.</p>
+                <a href="#" class="service-link whatsapp-link">Quero saber mais <span>→</span></a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- BANNER -->
+<section class="love-banner">
+    <div class="container love-content reveal">
+        <span class="love-paw">🐾</span>
+        <div>
+            <h2>Por trás de cada patinha,<br>existe uma história de <span>amor.</span></h2>
+            <p>Estamos aqui para cuidar de quem faz seus dias mais felizes. Seu pet é sempre bem-vindo!</p>
+        </div>
+        <a href="#" class="btn whatsapp-link">Vamos conversar ♥</a>
+    </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="differentials" id="diferenciais">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">Nosso jeito de cuidar</div>
+            <h2 class="section-title">Cuidado que vai além<br>da consulta.</h2>
+            <p class="section-description">
+                Acreditamos que um bom atendimento começa com atenção,
+                escuta e respeito por cada animal.
+            </p>
+        </div>
+
+        <div class="differential-grid">
+
+            <div class="differential reveal">
+                <div class="differential-icon">💗</div>
+                <h3>Carinho de verdade</h3>
+                <p>Tratamos cada pet com atenção e respeito, como ele merece.</p>
+            </div>
+
+            <div class="differential reveal delay-1">
+                <div class="differential-icon">🐕</div>
+                <h3>Todos são bem-vindos</h3>
+                <p>Cada animal tem seu jeito e merece ser acolhido.</p>
+            </div>
+
+            <div class="differential reveal delay-2">
+                <div class="differential-icon">🤝</div>
+                <h3>Proximidade</h3>
+                <p>Orientação clara e atenção também a quem cuida do pet.</p>
+            </div>
+
+            <div class="differential reveal delay-3">
+                <div class="differential-icon">🌷</div>
+                <h3>Ambiente acolhedor</h3>
+                <p>Um espaço pensado para tornar a experiência mais tranquila.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="appointment" id="contato">
+    <div class="container">
+        <div class="appointment-box reveal">
+
+            <div>
+                <div class="eyebrow">Estamos esperando vocês!</div>
+                <h2>Vamos cuidar de quem enche sua vida de alegria?</h2>
+                <p>
+                    Agende uma consulta ou tire suas dúvidas com a nossa clínica.
+                    Será um prazer receber você e seu melhor amigo!
+                </p>
+                <a href="#" class="btn btn-primary whatsapp-link">Agendar pelo WhatsApp ↗</a>
+            </div>
+
+            <div class="appointment-visual">
+                <span class="appointment-heart">💗</span>
+                <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85" alt="Cão recebendo carinho">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="#inicio" class="logo">
+                    <div class="logo-icon">🐾</div>
+                    <div class="logo-text">VET <span>PARA TODOS</span>
+                        <small>CLÍNICA VETERINÁRIA</small>
+                    </div>
+                </a>
+
+                <p>
+                    Cuidado, carinho e atenção para quem faz parte da sua família.
+                    Aqui, todo pet tem seu lugar.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <a href="#inicio">Início</a>
+                <a href="#sobre">A clínica</a>
+                <a href="#servicos">Especialidades</a>
+                <a href="#diferenciais">Diferenciais</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <a href="#" class="whatsapp-link">Agendar consulta</a>
+                <a href="#" class="whatsapp-link">Falar com a clínica</a>
+                <p>Consulte nossos horários</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Encontre a gente</h4>
+                <p id="footerAddress">Endereço da clínica</p>
+                <a id="instagramLink" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                <a id="facebookLink" href="#" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> Vet Para Todos. Todos os direitos reservados.</span>
+            <span>Feito com ♥ para quem ama os animais.</span>
+        </div>
+
+    </div>
+</footer>
+
+<a href="#" class="whatsapp-float whatsapp-link" aria-label="Fale conosco pelo WhatsApp">✆</a>
+
+<script>
+/* =====================================
+   CONFIGURAÇÕES DA CLÍNICA
+   EDITE AS INFORMAÇÕES ABAIXO
+===================================== */
+
+const CONFIG = {
+    whatsapp: "5500000000000",
+    mensagem: "Olá! Gostaria de informações sobre os atendimentos da Vet Para Todos.",
+    endereco: "Seu endereço aqui",
+    instagram: "",
+    facebook: ""
+};
+
+/* =====================================
+   WHATSAPP
+===================================== */
+
+function whatsappURL(message) {
+    return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+    link.href = whatsappURL(CONFIG.mensagem);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+});
+
+/* Mensagem específica para os serviços */
+document.querySelectorAll(".service-link").forEach((link, index) => {
+    const servicos = [
+        "Consultas veterinárias",
+        "Vacinação",
+        "Exames",
+        "Banho e tosa",
+        "Saúde preventiva",
+        "Outros cuidados"
+    ];
+
+    link.href = whatsappURL(
+        `Olá! Gostaria de saber mais sobre ${servicos[index]} na Vet Para Todos.`
+    );
+});
+
+/* =====================================
+   DADOS DO RODAPÉ
+===================================== */
+
+document.getElementById("footerAddress").textContent = CONFIG.endereco;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const instagram = document.getElementById("instagramLink");
+const facebook = document.getElementById("facebookLink");
+
+if (CONFIG.instagram) {
+    instagram.href = CONFIG.instagram;
+} else {
+    instagram.style.display = "none";
+}
+
+if (CONFIG.facebook) {
+    facebook.href = CONFIG.facebook;
+} else {
+    facebook.style.display = "none";
+}
+
+/* =====================================
+   MENU MOBILE
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+/* =====================================
+   HEADER AO ROLAR
+===================================== */
+
+window.addEventListener("scroll", () => {
+    document.getElementById("header").classList.toggle(
+        "scrolled",
+        window.scrollY > 40
+    );
+});
+
+/* =====================================
+   ANIMAÇÕES DE ENTRADA
+===================================== */
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
